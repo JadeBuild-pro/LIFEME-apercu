@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lifeme Outdoor & Scouting — Foulards, écussons et équipement scout</title>
+<meta name="description" content="Lifeme, artisans du scoutisme depuis plusieurs générations : foulards, écussons brodés, bandes de groupe, drapeaux et tenues, fabriqués en France pour les groupes scouts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#1F3D2B;
+    --pine-deep:#152A1E;
+    --canvas:#F3ECDC;
+    --canvas-soft:#EAE0C8;
+    --tan:#C9A66B;
+    --rust:#A84B2A;
+    --ink:#2B2118;
+    --stitch:#C9BB98;
+    --white:#FFFDF8;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--canvas);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    color:var(--pine);
+    margin:0 0 .4em 0;
+    font-weight:600;
+    line-height:1.1;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .label{
+    font-family:'Space Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.72rem;
+    color:var(--rust);
+    font-weight:700;
+  }
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---- demo badge ---- */
+  .demo-badge{
+    position:fixed;
+    top:14px;
+    right:14px;
+    z-index:999;
+    background:var(--rust);
+    color:var(--white);
+    font-family:'Space Mono', monospace;
+    font-size:.68rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:8px 12px;
+    border-radius:3px;
+    box-shadow:0 3px 10px rgba(0,0,0,.25);
+  }
+  @media (max-width:640px){
+    .demo-badge{ font-size:.6rem; padding:6px 9px; top:8px; right:8px;}
+  }
+
+  /* ---- stitch divider ---- */
+  .stitch{
+    height:14px;
+    background-image:repeating-linear-gradient(90deg, var(--stitch) 0 10px, transparent 10px 20px);
+    background-position:center;
+    background-size:20px 2px;
+    background-repeat:repeat-x;
+    background-position-y:6px;
+    opacity:.9;
+  }
+
+  /* ---- header ---- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:var(--canvas);
+    border-bottom:1px solid var(--stitch);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 24px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+  }
+  .brand svg{width:30px;height:30px;flex-shrink:0;}
+  .brand-text{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.25rem;
+    color:var(--pine);
+    letter-spacing:.01em;
+  }
+  .brand-text span{
+    display:block;
+    font-family:'Space Mono', monospace;
+    font-size:.6rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--rust);
+    font-weight:700;
+  }
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .nav-links a{
+    text-decoration:none;
+    font-size:.92rem;
+    font-weight:500;
+    color:var(--ink);
+    position:relative;
+    padding-bottom:4px;
+  }
+  .nav-links a:hover{color:var(--rust);}
+  .nav-cta{
+    background:var(--pine);
+    color:var(--white)!important;
+    padding:10px 18px;
+    border-radius:2px;
+    font-weight:600!important;
+    font-size:.85rem!important;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--pine-deep);color:var(--white)!important;}
+  .burger{
+    display:none;
+    background:none;
+    border:1px solid var(--pine);
+    border-radius:3px;
+    padding:8px 10px;
+    cursor:pointer;
+  }
+  .burger svg{width:18px;height:18px;stroke:var(--pine);}
+  @media (max-width:860px){
+    .nav-links{
+      position:absolute;
+      top:100%;
+      left:0;
+      right:0;
+      background:var(--canvas);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:18px 24px 26px;
+      border-bottom:1px solid var(--stitch);
+      display:none;
+      gap:16px;
+    }
+    .nav-links.open{display:flex;}
+    .nav-cta{width:100%;text-align:center;}
+    .burger{display:flex;align-items:center;justify-content:center;}
+  }
+
+  /* ---- hero ---- */
+  .hero{
+    padding:64px 0 40px;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:48px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2rem, 4vw, 2.9rem);
+    max-width:12ch;
+  }
+  .hero p.lede{
+    font-size:1.08rem;
+    max-width:44ch;
+    color:#4A3F2E;
+    margin-bottom:28px;
+  }
+  .hero-ctas{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-block;
+    text-decoration:none;
+    font-weight:600;
+    font-size:.92rem;
+    padding:13px 24px;
+    border-radius:2px;
+    border:1.5px solid var(--pine);
+    transition:all .15s ease;
+  }
+  .btn-primary{background:var(--pine);color:var(--white);}
+  .btn-primary:hover{background:var(--pine-deep);border-color:var(--pine-deep);}
+  .btn-ghost{background:transparent;color:var(--pine);}
+  .btn-ghost:hover{background:var(--pine);color:var(--white);}
+  .hero-art{
+    position:relative;
+  }
+  .hero-trust{
+    margin-top:30px;
+    display:flex;
+    gap:26px;
+    flex-wrap:wrap;
+  }
+  .hero-trust div{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    color:#5c503b;
+    max-width:15ch;
+    line-height:1.4;
+  }
+  .hero-trust strong{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-size:1.5rem;
+    color:var(--pine);
+    font-weight:600;
+  }
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-art{order:-1;max-width:280px;margin:0 auto;}
+  }
+
+  /* ---- savoir-faire strip ---- */
+  .strip{
+    background:var(--pine);
+    color:var(--canvas);
+    padding:34px 0;
+  }
+  .strip .wrap{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+  .strip-item{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+  .strip-item svg{width:26px;height:26px;flex-shrink:0;stroke:var(--tan);}
+  .strip-item h4{
+    margin:0 0 3px;
+    font-family:'Work Sans',sans-serif;
+    font-size:.88rem;
+    font-weight:600;
+    color:var(--white);
+  }
+  .strip-item p{
+    margin:0;
+    font-size:.78rem;
+    color:#D9CFB2;
+  }
+  @media (max-width:760px){
+    .strip .wrap{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* ---- sections generic ---- */
+  section.block{
+    padding:72px 0;
+  }
+  .block-head{
+    max-width:56ch;
+    margin-bottom:40px;
+  }
+  .block-head h2{
+    font-size:clamp(1.6rem,3vw,2.1rem);
+  }
+  .block-head p{
+    color:#4A3F2E;
+    font-size:1rem;
+  }
+  #foulards{background:var(--white);}
+
+  /* product grid */
+  .grid-5{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:18px;
+  }
+  .pcard{
+    background:var(--canvas);
+    border:1px solid var(--stitch);
+    padding:22px 16px 20px;
+    border-radius:2px;
+    text-align:left;
+    position:relative;
+  }
+  .pcard svg{width:44px;height:44px;margin-bottom:14px;}
+  .pcard h4{
+    font-family:'Work Sans',sans-serif;
+    font-size:.92rem;
+    font-weight:600;
+    color:var(--pine);
+    margin:0 0 6px;
+  }
+  .pcard p{
+    font-size:.8rem;
+    color:#5c503b;
+    margin:0;
+  }
+  @media (max-width:900px){
+    .grid-5{grid-template-columns:repeat(3,1fr);}
+  }
+  @media (max-width:600px){
+    .grid-5{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* broderie split */
+  .split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .split-card{
+    background:var(--canvas);
+    border:1px solid var(--stitch);
+    padding:30px;
+    border-radius:2px;
+  }
+  .split-card .label{margin-bottom:10px;display:block;}
+  .split-card h3{font-size:1.2rem;margin-bottom:10px;}
+  .split-card p{color:#4A3F2E;font-size:.93rem;}
+  .split-card ul{
+    margin:16px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .split-card li{
+    font-size:.85rem;
+    color:#4A3F2E;
+    padding:7px 0;
+    border-top:1px dashed var(--stitch);
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+  }
+  @media (max-width:760px){.split{grid-template-columns:1fr;}}
+
+  /* bandes pricing */
+  #bandes{background:var(--pine-deep);color:var(--canvas);}
+  #bandes .block-head h2{color:var(--white);}
+  #bandes .block-head p{color:#C9BE9E;}
+  .price-table{
+    width:100%;
+    border-collapse:collapse;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .price-table th, .price-table td{
+    padding:14px 18px;
+    text-align:left;
+    font-size:.9rem;
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .price-table th{
+    font-family:'Space Mono',monospace;
+    text-transform:uppercase;
+    font-size:.7rem;
+    letter-spacing:.1em;
+    color:var(--tan);
+  }
+  .price-table td.num, .price-table th.num{
+    font-family:'Space Mono',monospace;
+    text-align:right;
+  }
+  .price-note{
+    font-size:.78rem;
+    color:#B7AC8B;
+    margin-top:14px;
+  }
+  .bandes-flex{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:start;
+  }
+  @media (max-width:800px){.bandes-flex{grid-template-columns:1fr;}}
+
+  /* communication + tenue */
+  .grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .ccard{
+    border:1px solid var(--stitch);
+    background:var(--white);
+    padding:26px;
+    border-radius:2px;
+  }
+  .ccard svg{width:36px;height:36px;margin-bottom:14px;}
+  .ccard h4{font-size:1rem;color:var(--pine);margin:0 0 8px;}
+  .ccard p{font-size:.86rem;color:#4A3F2E;margin:0;}
+  @media (max-width:760px){.grid-3{grid-template-columns:1fr;}}
+
+  /* why trust */
+  #confiance{background:var(--canvas-soft);}
+  .trust-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+  .trust-grid div h4{
+    font-family:'Fraunces',serif;
+    font-size:1.4rem;
+    color:var(--rust);
+    margin:0 0 6px;
+  }
+  .trust-grid div p{
+    font-size:.84rem;
+    color:#4A3F2E;
+    margin:0;
+  }
+  @media (max-width:760px){.trust-grid{grid-template-columns:1fr 1fr;}}
+
+  /* contact */
+  #contact{background:var(--pine);color:var(--canvas);}
+  #contact .block-head h2{color:var(--white);}
+  #contact .block-head p{color:#CFC4A2;}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+  }
+  .contact-info p{font-size:.92rem;color:#D9CFB2;margin:0 0 14px;}
+  .contact-info a{color:var(--tan);text-decoration:none;font-weight:600;}
+  .contact-info .info-line{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    margin-bottom:18px;
+  }
+  .contact-info svg{width:20px;height:20px;stroke:var(--tan);flex-shrink:0;margin-top:2px;}
+  form{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.16);
+    padding:26px;
+    border-radius:2px;
+  }
+  form label{
+    display:block;
+    font-family:'Space Mono',monospace;
+    font-size:.68rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--tan);
+    margin-bottom:6px;
+  }
+  form .field{margin-bottom:16px;}
+  form input, form textarea, form select{
+    width:100%;
+    padding:10px 12px;
+    background:var(--white);
+    border:1px solid transparent;
+    border-radius:2px;
+    font-family:'Work Sans',sans-serif;
+    font-size:.9rem;
+    color:var(--ink);
+  }
+  form textarea{resize:vertical;min-height:90px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:760px){
+    .contact-grid{grid-template-columns:1fr;}
+    .row2{grid-template-columns:1fr;}
+  }
+
+  footer{
+    background:var(--pine-deep);
+    color:#B7AC8B;
+    padding:30px 0;
+    font-size:.78rem;
+  }
+  footer .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  footer .credit{
+    font-family:'Space Mono',monospace;
+    font-size:.68rem;
+    opacity:.75;
+  }
+  footer .credit a{color:var(--tan);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<div class="demo-badge">Aperçu · exemple non officiel</div>
+
+<!-- ============ SVG SYMBOL DEFS ============ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="icon-foulard" viewBox="0 0 64 64">
+      <path d="M6 8 L58 8 L32 54 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M6 8 L58 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="32" cy="24" r="3" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-badge" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="32" cy="32" r="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 3"/>
+      <path d="M32 22 L36 30 L32 38 L28 30 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-needle" viewBox="0 0 64 64">
+      <path d="M12 52 L48 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="50" cy="14" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M10 54 C 16 50, 22 50, 26 46" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="1 4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-flag" viewBox="0 0 64 64">
+      <path d="M16 6 V58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M16 8 H50 L42 18 L50 28 H16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-shirt" viewBox="0 0 64 64">
+      <path d="M22 10 L10 18 L16 26 L20 22 V54 H44 V22 L48 26 L54 18 L42 10 L36 14 H28 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-thread" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="18" rx="16" ry="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M16 18 V42 C16 46 24 49 32 49 C40 49 48 46 48 42 V18" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M22 30 L42 40" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 3"/>
+    </symbol>
+    <symbol id="icon-truck" viewBox="0 0 64 64">
+      <rect x="6" y="22" width="30" height="18" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M36 28 H50 L58 36 V40 H36 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="18" cy="44" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="48" cy="44" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="icon-france" viewBox="0 0 64 64">
+      <rect x="10" y="14" width="44" height="30" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M24.6 14 V44 M39.3 14 V44" stroke="currentColor" stroke-width="2.2"/>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 64 64">
+      <rect x="8" y="16" width="48" height="32" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M8 18 L32 38 L56 18" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M32 20 V32 L42 38" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <nav class="nav">
+    <a href="#" class="brand">
+      <svg viewBox="0 0 64 64" style="color:var(--pine)"><use href="#icon-foulard"/></svg>
+      <span class="brand-text">Lifeme<span>Outdoor &amp; Scouting</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#foulards">Foulards</a></li>
+      <li><a href="#broderie">Broderie &amp; écussons</a></li>
+      <li><a href="#bandes">Bandes de groupe</a></li>
+      <li><a href="#communication">Communication</a></li>
+      <li><a href="#tenue">Tenue</a></li>
+      <li><a href="#contact" class="nav-cta">Demander un devis</a></li>
+    </ul>
+    <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu">
+      <svg viewBox="0 0 24 24"><use href="#icon-menu"/></svg>
+    </button>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="label">Artisans du scoutisme</span>
+      <h1>Des artisans, 100&nbsp;% au service du scoutisme.</h1>
+      <p class="lede">Foulards, écussons brodés, bandes de groupe et drapeaux, confectionnés en France pour équiper les troupes et fédérer chaque groupe autour de ses couleurs.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Demander un devis</a>
+        <a href="#foulards" class="btn btn-ghost">Découvrir le savoir-faire</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>100&nbsp;%</strong>dédiés à l'équipement scout</div>
+        <div><strong>50+</strong>foulards minimum, quantités adaptées à chaque groupe</div>
+        <div><strong>Sur-mesure</strong>couleurs, bordures et broderies personnalisées</div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 320 320" style="color:var(--pine)">
+        <circle cx="160" cy="160" r="150" fill="var(--tan)" opacity=".18"/>
+        <path d="M60 70 L260 70 L160 260 Z" fill="var(--white)" stroke="var(--pine)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M60 70 L260 70" stroke="var(--rust)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M85 95 L235 95" stroke="var(--pine)" stroke-width="1.4" stroke-dasharray="3 5" opacity=".5"/>
+        <circle cx="160" cy="150" r="26" fill="none" stroke="var(--rust)" stroke-width="2.4"/>
+        <path d="M160 138 L166 150 L160 162 L154 150 Z" fill="var(--rust)"/>
+        <circle cx="118" cy="200" r="3" fill="var(--pine)"/>
+        <circle cx="200" cy="200" r="3" fill="var(--pine)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="stitch"></div>
+
+<!-- ============ STRIP ============ -->
+<section class="strip">
+  <div class="wrap">
+    <div class="strip-item">
+      <svg><use href="#icon-france"/></svg>
+      <div><h4>Confection française</h4><p>Ateliers et finitions réalisés en France</p></div>
+    </div>
+    <div class="strip-item">
+      <svg><use href="#icon-thread"/></svg>
+      <div><h4>Personnalisation</h4><p>Bordures, liserés et broderies au choix du groupe</p></div>
+    </div>
+    <div class="strip-item">
+      <svg><use href="#icon-badge"/></svg>
+      <div><h4>Petites séries</h4><p>Commandes adaptées à la taille de chaque troupe</p></div>
+    </div>
+    <div class="strip-item">
+      <svg><use href="#icon-truck"/></svg>
+      <div><h4>Délais annoncés</h4><p>Production en 10 à 15 jours selon les modèles</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOULARDS ============ -->
+<section class="block" id="foulards">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="label">Notre cœur de métier</span>
+      <h2>Des foulards scouts pensés pour chaque groupe</h2>
+      <p>Cinq façons de personnaliser le foulard de votre troupe, du modèle le plus simple à la version entièrement sur-mesure.</p>
+    </div>
+    <div class="grid-5">
+      <div class="pcard">
+        <svg style="color:var(--pine)"><use href="#icon-foulard"/></svg>
+        <h4>Avec ourlet</h4>
+        <p>Le modèle classique, finition ourlée sur tout le pourtour.</p>
+      </div>
+      <div class="pcard">
+        <svg style="color:var(--rust)"><use href="#icon-foulard"/></svg>
+        <h4>Avec bordure</h4>
+        <p>Une bordure contrastée pour identifier votre groupe au premier coup d'œil.</p>
+      </div>
+      <div class="pcard">
+        <svg style="color:var(--pine)"><use href="#icon-foulard"/></svg>
+        <h4>Avec liseré</h4>
+        <p>Bordure et liseré combinés pour un rendu plus travaillé.</p>
+      </div>
+      <div class="pcard">
+        <svg style="color:var(--rust)"><use href="#icon-foulard"/></svg>
+        <h4>Mi-parties</h4>
+        <p>Deux couleurs assemblées, idéal pour distinguer les unités.</p>
+      </div>
+      <div class="pcard">
+        <svg style="color:var(--pine)"><use href="#icon-foulard"/></svg>
+        <h4>Personnalisé avec bande</h4>
+        <p>Votre bande de groupe intégrée directement au foulard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stitch"></div>
+
+<!-- ============ BRODERIE ============ -->
+<section class="block" id="broderie">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="label">Broderie &amp; écussons</span>
+      <h2>Vos insignes, brodés ou tissés</h2>
+      <p>Deux qualités de fabrication selon le rendu recherché pour vos écussons et insignes de groupe.</p>
+    </div>
+    <div class="split">
+      <div class="split-card">
+        <span class="label">Qualité écusson</span>
+        <h3>Broderie sur support twill</h3>
+        <p>Thème fourni par vos soins, support twill, bordure en point de bourdon américain, dos garni pour une pose facile sur l'uniforme.</p>
+        <ul>
+          <li><span>Support</span><span>Twill</span></li>
+          <li><span>Bordure</span><span>Point de bourdon américain</span></li>
+          <li><span>Dos</span><span>Garni</span></li>
+        </ul>
+      </div>
+      <div class="split-card">
+        <span class="label">Qualité tissée</span>
+        <h3>Finition écusson haute définition</h3>
+        <p>Tissage haute définition, découpe laser, bordure en point de bourdon américain et dos garni — pour des insignes très détaillés.</p>
+        <ul>
+          <li><span>Qualité</span><span>Haute définition</span></li>
+          <li><span>Forme</span><span>Découpe laser</span></li>
+          <li><span>Dos</span><span>Garni</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANDES DE GROUPE ============ -->
+<section class="block" id="bandes">
+  <div class="wrap">
+    <div class="bandes-flex">
+      <div>
+        <span class="label" style="color:var(--tan)">Bandes de groupe</span>
+        <h2>Fédérez votre troupe autour d'une bande à votre image</h2>
+        <p style="color:#C9BE9E;font-size:.95rem;max-width:42ch;">Bande de groupe en qualité écusson, présentation en arc ou en rectangle, textes et fonds disponibles dans un large choix de couleurs.</p>
+        <p class="price-note">Tarifs qualité écusson demi-lune, hors marquage tissé haute définition (sur devis).</p>
+        <a href="#contact" class="btn btn-primary" style="margin-top:18px;">Demander un devis groupe</a>
+      </div>
+      <div>
+        <table class="price-table">
+          <thead>
+            <tr><th>Quantité</th><th class="num">Prix</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>50 bandes</td><td class="num">66&nbsp;€</td></tr>
+            <tr><td>100 bandes</td><td class="num">120&nbsp;€</td></tr>
+            <tr><td>150 bandes</td><td class="num">174&nbsp;€</td></tr>
+            <tr><td>200 bandes</td><td class="num">228&nbsp;€</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stitch"></div>
+
+<!-- ============ COMMUNICATION ============ -->
+<section class="block" id="communication">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="label">Communication</span>
+      <h2>Drapeaux, étendards et calicots</h2>
+      <p>De quoi habiller vos rassemblements et donner de la visibilité à votre groupe, en camp comme en ville.</p>
+    </div>
+    <div class="grid-3">
+      <div class="ccard">
+        <svg style="color:var(--pine)"><use href="#icon-flag"/></svg>
+        <h4>Drapeaux &amp; étendards</h4>
+        <p>Aux couleurs de votre groupe, pour les cérémonies et les grands rassemblements.</p>
+      </div>
+      <div class="ccard">
+        <svg style="color:var(--rust)"><use href="#icon-thread"/></svg>
+        <h4>Calicots</h4>
+        <p>Une signalétique textile personnalisée pour marquer vos campements et vos événements.</p>
+      </div>
+      <div class="ccard">
+        <svg style="color:var(--pine)"><use href="#icon-badge"/></svg>
+        <h4>Marquage personnalisé</h4>
+        <p>Textes et emblèmes réalisés sur-mesure selon l'identité de votre troupe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TENUE ============ -->
+<section class="block" id="tenue" style="background:var(--white);">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="label">Tenue &amp; garnitures</span>
+      <h2>L'équipement complet de la troupe</h2>
+      <p>Au-delà du foulard, l'ensemble des éléments qui composent la tenue et ses garnitures.</p>
+    </div>
+    <div class="grid-3">
+      <div class="ccard">
+        <svg style="color:var(--pine)"><use href="#icon-shirt"/></svg>
+        <h4>Tenue scoute</h4>
+        <p>Les pièces de la tenue officielle, pensées pour un usage régulier en activité.</p>
+      </div>
+      <div class="ccard">
+        <svg style="color:var(--rust)"><use href="#icon-needle"/></svg>
+        <h4>Garnitures</h4>
+        <p>Bagues de foulard et petits accessoires qui complètent l'uniforme.</p>
+      </div>
+      <div class="ccard">
+        <svg style="color:var(--pine)"><use href="#icon-clock"/></svg>
+        <h4>Délais maîtrisés</h4>
+        <p>Comptez généralement 10 à 15 jours de production selon les modèles choisis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stitch"></div>
+
+<!-- ============ CONFIANCE ============ -->
+<section class="block" id="confiance">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="label">Pourquoi Lifeme</span>
+      <h2>Une PME familiale au service des groupes scouts</h2>
+      <p>Un savoir-faire artisanal transmis dans la durée, au service de chaque troupe qui nous fait confiance pour son équipement.</p>
+    </div>
+    <div class="trust-grid">
+      <div><h4>Sur-mesure</h4><p>Chaque commande adaptée aux couleurs et à l'identité du groupe.</p></div>
+      <div><h4>Fabrication</h4><p>Confection et finitions réalisées en France.</p></div>
+      <div><h4>Flexibilité</h4><p>Des petites aux grandes quantités, selon la taille de la troupe.</p></div>
+      <div><h4>Simplicité</h4><p>Un interlocuteur unique, du devis à la livraison.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="label" style="color:var(--tan)">Contact</span>
+        <h2 style="color:var(--white);margin-top:10px;">Un projet pour votre groupe&nbsp;?</h2>
+        <p>Parlez-nous de votre troupe et de vos besoins : foulards, écussons, bandes de groupe ou tenue complète. Nous revenons vers vous avec un devis adapté.</p>
+        <div class="info-line">
+          <svg><use href="#icon-mail"/></svg>
+          <div><a href="mailto:contact@lifeme.fr">contact@lifeme.fr</a></div>
+        </div>
+        <div class="info-line">
+          <svg><use href="#icon-clock"/></svg>
+          <div>Réponse sous quelques jours ouvrés</div>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); window.location.href='mailto:contact@lifeme.fr?subject=' + encodeURIComponent('Demande de devis — ' + (document.getElementById('f-groupe').value || 'groupe scout')) + '&body=' + encodeURIComponent('Nom : ' + document.getElementById('f-nom').value + '\n' + 'Email : ' + document.getElementById('f-email').value + '\n' + 'Groupe : ' + document.getElementById('f-groupe').value + '\n' + 'Produit souhaité : ' + document.getElementById('f-produit').value + '\n\n' + document.getElementById('f-message').value);">
+        <div class="row2">
+          <div class="field">
+            <label for="f-nom">Nom</label>
+            <input id="f-nom" type="text" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" type="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-groupe">Nom du groupe scout</label>
+          <input id="f-groupe" type="text">
+        </div>
+        <div class="field">
+          <label for="f-produit">Produit souhaité</label>
+          <select id="f-produit">
+            <option>Foulards</option>
+            <option>Broderie / écussons</option>
+            <option>Bandes de groupe</option>
+            <option>Drapeaux / calicots</option>
+            <option>Tenue complète</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-message">Votre projet</label>
+          <textarea id="f-message" placeholder="Quantité, couleurs, délais souhaités..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="border:none;cursor:pointer;width:100%;">Envoyer la demande</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div>© Lifeme Outdoor &amp; Scouting</div>
+    <div class="credit">Aperçu réalisé par <a href="#">Jade Build</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('burgerBtn').addEventListener('click', function(){
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
